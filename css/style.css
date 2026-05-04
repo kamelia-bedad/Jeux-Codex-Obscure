@@ -1,0 +1,654 @@
+/* ================================================
+   CODEX OBSCURA — Feuille de style principale
+   Esthétique : Manuscrit médiéval / grimoire sombre
+   Polices : Cinzel (titres romains) + IM Fell English (corps manuscrit)
+   Palette : Vélin (#f2e8d5) + Encre (#1c1610) + Or vieilli (#c8922a) + Sang (#8b1a1a) + Vert herbe (#2d5a27)
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --velin:      #f2e8d5;
+  --velin-2:    #e8d9bb;
+  --velin-3:    #d4c49a;
+  --encre:      #1c1610;
+  --encre-2:    #2e2416;
+  --or:         #c8922a;
+  --or-2:       #a07020;
+  --or-clair:   #f0d080;
+  --sang:       #8b1a1a;
+  --sang-2:     #6b1010;
+  --vert:       #2d5a27;
+  --vert-2:     #1e3d1a;
+  --parchemin:  #c4a96b;
+  --ombre:      rgba(28, 22, 16, 0.6);
+
+  --font-titre:  'Cinzel Decorative', 'Cinzel', serif;
+  --font-sous:   'Cinzel', serif;
+  --font-corps:  'IM Fell English', Georgia, serif;
+
+  --radius: 4px;
+  --transition: 0.25s ease;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+/* ===== FOND PARCHEMIN TEXTURÉ ===== */
+body {
+  font-family: var(--font-corps);
+  background-color: #0d0a06;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(200,146,42,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139,26,26,0.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  color: var(--encre);
+  min-height: 100vh;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M5 1 L5 16 L8 12 L11 18 L13 17 L10 11 L15 11 Z' fill='%23c8922a' stroke='%231c1610' stroke-width='1'/%3E%3C/svg%3E") 5 1, auto;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--encre-2); }
+::-webkit-scrollbar-thumb { background: var(--or-2); border-radius: 2px; }
+
+/* ===== TYPOGRAPHIE ===== */
+h1, h2, h3 { font-family: var(--font-titre); line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); color: var(--or); text-shadow: 0 0 30px rgba(200,146,42,0.4); }
+h2 { font-size: clamp(1.3rem, 3vw, 2rem); color: var(--or); }
+h3 { font-family: var(--font-sous); font-size: 1.1rem; color: var(--or-clair); letter-spacing: 0.08em; }
+p  { line-height: 1.8; }
+a  { color: var(--or); transition: color var(--transition); text-decoration: none; }
+a:hover { color: var(--or-clair); }
+
+/* Lettrine décorative */
+.drop-cap::first-letter {
+  font-family: var(--font-titre);
+  font-size: 4rem;
+  float: left;
+  line-height: 0.8;
+  margin-right: 0.1em;
+  color: var(--or);
+  text-shadow: 2px 2px 0 var(--sang);
+}
+
+/* ===== LAYOUT ===== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.page-center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+
+/* ===== PARCHEMIN (carte) ===== */
+.parchment {
+  background:
+    linear-gradient(135deg, rgba(244,232,210,0.97) 0%, rgba(232,218,185,0.95) 50%, rgba(212,196,154,0.97) 100%);
+  border: 2px solid var(--parchemin);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 40px rgba(180,140,60,0.2),
+    0 8px 40px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(200,146,42,0.3);
+  position: relative;
+  color: var(--encre);
+}
+
+/* Coins enluminés */
+.parchment::before, .parchment::after {
+  content: '❧';
+  position: absolute;
+  font-size: 1.5rem;
+  color: var(--sang);
+  opacity: 0.6;
+}
+.parchment::before { top: 0.5rem; left: 0.75rem; }
+.parchment::after  { bottom: 0.5rem; right: 0.75rem; transform: rotate(180deg); }
+
+/* Variante sombre (grimoire) */
+.grimoire {
+  background: linear-gradient(135deg, #1e1812 0%, #161210 50%, #1a1510 100%);
+  border: 1px solid rgba(200,146,42,0.3);
+  border-radius: 2px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.8), inset 0 0 60px rgba(0,0,0,0.3);
+  color: var(--velin);
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: linear-gradient(to bottom, #0a0805, #1c1610);
+  border-bottom: 1px solid rgba(200,146,42,0.4);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.logo {
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  color: var(--or);
+  text-shadow: 0 0 20px rgba(200,146,42,0.5);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.logo span { color: var(--sang); font-size: 1.2em; }
+
+.main-nav { display: flex; align-items: center; gap: 2rem; }
+.main-nav a {
+  font-family: var(--font-sous);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--velin-3);
+  opacity: 0.8;
+  transition: all var(--transition);
+}
+.main-nav a:hover { opacity: 1; color: var(--or); }
+
+.player-badge {
+  font-family: var(--font-sous);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--or-clair);
+  background: rgba(200,146,42,0.12);
+  border: 1px solid rgba(200,146,42,0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 1px;
+}
+
+/* ===== BOUTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  font-family: var(--font-sous);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none; border-radius: 1px;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background var(--transition);
+}
+.btn:hover::after { background: rgba(255,255,255,0.06); }
+
+.btn-or {
+  background: linear-gradient(135deg, var(--or), var(--or-2));
+  color: var(--encre);
+  box-shadow: 0 2px 12px rgba(200,146,42,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-or:hover {
+  box-shadow: 0 4px 20px rgba(200,146,42,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+  color: var(--encre);
+}
+
+.btn-sang {
+  background: linear-gradient(135deg, var(--sang), var(--sang-2));
+  color: var(--velin);
+  box-shadow: 0 2px 12px rgba(139,26,26,0.3);
+}
+.btn-sang:hover { box-shadow: 0 4px 20px rgba(139,26,26,0.5); transform: translateY(-1px); color: var(--velin); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(200,146,42,0.5);
+  color: var(--or);
+}
+.btn-outline:hover { border-color: var(--or); background: rgba(200,146,42,0.08); }
+
+.btn-lg { padding: 0.9rem 2rem; font-size: 0.9rem; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+/* ===== FORMULAIRES ===== */
+.form-group { margin-bottom: 1.25rem; }
+.form-label {
+  display: block;
+  font-family: var(--font-sous);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--or-2);
+  margin-bottom: 0.4rem;
+}
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: rgba(28,22,16,0.6);
+  border: 1px solid rgba(200,146,42,0.3);
+  border-radius: 1px;
+  font-family: var(--font-corps);
+  font-size: 0.95rem;
+  color: var(--velin);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 2px rgba(200,146,42,0.15), 0 0 20px rgba(200,146,42,0.1);
+}
+.form-control::placeholder { color: rgba(242,232,213,0.3); }
+.form-control.light {
+  background: rgba(244,232,210,0.8);
+  color: var(--encre);
+  border-color: var(--parchemin);
+}
+.form-control.light:focus { border-color: var(--or-2); box-shadow: 0 0 0 2px rgba(160,112,32,0.15); }
+
+/* ===== ALERTES ===== */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 1px;
+  font-family: var(--font-sous);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  border-left: 3px solid;
+}
+.alert-error   { background: rgba(139,26,26,0.15); border-color: var(--sang); color: #d97070; }
+.alert-success { background: rgba(45,90,39,0.15); border-color: var(--vert); color: #80c070; }
+.alert-info    { background: rgba(200,146,42,0.1); border-color: var(--or-2); color: var(--or-clair); }
+
+/* ===== DIVIDER ORNEMENTAL ===== */
+.ornament {
+  text-align: center;
+  color: var(--or);
+  opacity: 0.5;
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  margin: 1.5rem 0;
+  user-select: none;
+}
+.ornament::before, .ornament::after { content: '— ✦ '; }
+
+/* Ligne décorative avec texte */
+.ruled-line {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--or-2); font-family: var(--font-sous);
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  margin: 1.5rem 0;
+}
+.ruled-line::before, .ruled-line::after {
+  content: ''; flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200,146,42,0.4), transparent);
+}
+
+/* ===== PAGE LOGIN ===== */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; background: radial-gradient(ellipse at center, #1e1812 0%, #0a0805 70%); }
+.login-box { width: 100%; max-width: 420px; }
+.login-seal {
+  text-align: center; margin-bottom: 2rem;
+}
+.login-seal-circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--or);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  background: radial-gradient(circle, rgba(200,146,42,0.15), transparent);
+  box-shadow: 0 0 30px rgba(200,146,42,0.2), inset 0 0 20px rgba(200,146,42,0.05);
+  animation: sealGlow 3s ease-in-out infinite;
+}
+@keyframes sealGlow {
+  0%,100% { box-shadow: 0 0 30px rgba(200,146,42,0.2), inset 0 0 20px rgba(200,146,42,0.05); }
+  50%      { box-shadow: 0 0 50px rgba(200,146,42,0.35), inset 0 0 30px rgba(200,146,42,0.1); }
+}
+
+/* ===== LOBBY ===== */
+.lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.player-slot {
+  padding: 1.5rem;
+  border: 1px solid rgba(200,146,42,0.25);
+  border-radius: 2px;
+  text-align: center;
+  background: rgba(200,146,42,0.04);
+  transition: all var(--transition);
+}
+.player-slot.occupied { border-color: rgba(200,146,42,0.6); background: rgba(200,146,42,0.08); }
+.player-slot.waiting  { border-style: dashed; opacity: 0.6; }
+.player-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--or-2), var(--sang));
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.75rem;
+  font-family: var(--font-titre);
+  font-size: 1.2rem;
+  color: var(--velin);
+  box-shadow: 0 0 20px rgba(200,146,42,0.2);
+}
+
+/* ===== GAME LAYOUT ===== */
+.game-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 220px;
+  gap: 0;
+  min-height: calc(100vh - 56px);
+}
+
+.game-sidebar-left {
+  background: linear-gradient(to bottom, #1a1410, #141008);
+  border-right: 1px solid rgba(200,146,42,0.2);
+  padding: 1.5rem 1rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+.game-main {
+  background: rgba(10,8,5,0.95);
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.game-sidebar-right {
+  background: linear-gradient(to bottom, #1a1410, #141008);
+  border-left: 1px solid rgba(200,146,42,0.2);
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+/* ===== PROGRESSION ===== */
+.room-list { list-style: none; }
+.room-item {
+  padding: 0.6rem 0.75rem;
+  border-radius: 1px;
+  font-family: var(--font-sous);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgba(242,232,213,0.4);
+  display: flex; align-items: center; gap: 0.5rem;
+  border-left: 2px solid transparent;
+  margin-bottom: 0.25rem;
+  transition: all var(--transition);
+}
+.room-item.active  { color: var(--or-clair); border-left-color: var(--or); background: rgba(200,146,42,0.08); }
+.room-item.solved  { color: var(--vert); border-left-color: var(--vert); }
+.room-item.locked  { opacity: 0.3; cursor: not-allowed; }
+.room-icon { font-size: 1rem; width: 1.2em; text-align: center; }
+
+/* ===== JOURNAL TEMPS RÉEL ===== */
+.journal {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(200,146,42,0.15);
+  border-radius: 1px;
+  padding: 0.75rem;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 280px;
+}
+.journal-title {
+  font-family: var(--font-sous);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--or-2);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(200,146,42,0.15);
+}
+.journal-entry {
+  font-size: 0.8rem;
+  color: rgba(242,232,213,0.6);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(200,146,42,0.06);
+  line-height: 1.4;
+  animation: fadeIn 0.4s ease;
+}
+.journal-entry .je-time { color: var(--or-2); font-size: 0.7rem; margin-right: 0.4rem; }
+.journal-entry .je-player { color: var(--or-clair); font-weight: bold; }
+@keyframes fadeIn { from { opacity:0; transform: translateX(-4px); } to { opacity:1; transform: translateX(0); } }
+
+/* Live badge */
+.live { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-sous); font-size: 0.65rem; letter-spacing: 0.1em; color: #e07070; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #e07070; animation: livePulse 1.2s ease-in-out infinite; }
+@keyframes livePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.6)} }
+
+/* ===== ENIGMES — SALLE 1 (TIMELINE DRAG & DROP) ===== */
+.timeline-container { margin: 1.5rem 0; }
+.timeline-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(242,232,213,0.07);
+  border: 1px solid rgba(200,146,42,0.2);
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+  cursor: grab;
+  transition: all var(--transition);
+  user-select: none;
+  color: var(--velin);
+  font-family: var(--font-corps);
+  font-style: italic;
+}
+.timeline-item:hover  { background: rgba(242,232,213,0.12); border-color: rgba(200,146,42,0.4); }
+.timeline-item.dragging { opacity: 0.4; cursor: grabbing; }
+.timeline-item.drag-over { border-color: var(--or); background: rgba(200,146,42,0.15); transform: scale(1.01); }
+.timeline-num {
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  color: var(--or);
+  min-width: 2rem;
+  text-align: center;
+}
+.timeline-handle { color: var(--or-2); opacity: 0.5; font-size: 0.8rem; }
+
+/* ===== ENIGMES — SALLE 2 (CODE CÉSAR) ===== */
+.cipher-display {
+  font-family: var(--font-titre);
+  font-size: 1.6rem;
+  letter-spacing: 0.3em;
+  color: var(--or);
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(200,146,42,0.2);
+  border-radius: 2px;
+  margin: 1.5rem 0;
+  text-shadow: 0 0 20px rgba(200,146,42,0.3);
+  line-height: 1.6;
+  word-break: break-all;
+}
+.cipher-hint { color: var(--velin-3); font-style: italic; font-size: 0.9rem; text-align: center; margin-bottom: 1rem; }
+.caesar-slider { width: 100%; margin: 1rem 0; accent-color: var(--or); }
+.decoded-preview {
+  font-family: var(--font-sous);
+  letter-spacing: 0.2em;
+  color: var(--or-clair);
+  text-align: center;
+  font-size: 1.1rem;
+  min-height: 2rem;
+  padding: 0.5rem;
+  opacity: 0.8;
+}
+
+/* ===== ENIGMES — SALLE 3 (ALCHIMIE) ===== */
+.alchemy-bench {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.ingredient {
+  padding: 1rem 0.75rem;
+  border: 1px solid rgba(200,146,42,0.2);
+  border-radius: 2px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: rgba(242,232,213,0.04);
+  color: var(--velin);
+  font-family: var(--font-corps);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+.ingredient:hover { border-color: var(--or); background: rgba(200,146,42,0.1); }
+.ingredient.selected { border-color: var(--or); background: rgba(200,146,42,0.2); box-shadow: 0 0 15px rgba(200,146,42,0.2); }
+.ingredient.wrong   { border-color: var(--sang); background: rgba(139,26,26,0.15); animation: shake 0.3s ease; }
+.ingredient-icon { font-size: 2rem; margin-bottom: 0.4rem; display: block; }
+.cauldron {
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px solid rgba(200,146,42,0.3);
+  border-radius: 2px;
+  background: rgba(0,0,0,0.3);
+  margin: 1rem 0;
+  font-size: 2.5rem;
+}
+.cauldron-slots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; }
+.slot {
+  width: 48px; height: 48px;
+  border: 2px dashed rgba(200,146,42,0.3);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  transition: all var(--transition);
+}
+.slot.filled { border-style: solid; border-color: var(--or); background: rgba(200,146,42,0.1); }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+
+/* ===== ENIGMES — SALLE 4 (ACTIVATION SIMULTANÉE) ===== */
+.sync-area { text-align: center; padding: 2rem 0; }
+.sync-btn {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  border: 3px solid var(--or-2);
+  background: radial-gradient(circle, rgba(200,146,42,0.15), rgba(0,0,0,0.5));
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-family: var(--font-titre);
+  color: var(--or);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 30px rgba(200,146,42,0.1);
+}
+.sync-btn:hover   { border-color: var(--or); box-shadow: 0 0 50px rgba(200,146,42,0.25); transform: scale(1.03); }
+.sync-btn.pressed { border-color: var(--vert); background: radial-gradient(circle, rgba(45,90,39,0.3), rgba(0,0,0,0.5)); box-shadow: 0 0 50px rgba(45,90,39,0.3); color: #80c070; }
+.sync-btn-icon { font-size: 2.5rem; }
+.sync-players {
+  display: flex; justify-content: center; gap: 3rem;
+  margin: 2rem 0;
+}
+.sync-player { text-align: center; font-family: var(--font-sous); font-size: 0.78rem; letter-spacing: 0.1em; }
+.sync-indicator {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(200,146,42,0.3);
+  margin: 0 auto 0.5rem;
+  transition: all 0.5s ease;
+}
+.sync-indicator.ready { border-color: var(--vert); background: rgba(45,90,39,0.3); box-shadow: 0 0 20px rgba(45,90,39,0.4); }
+
+/* ===== VICTOIRE ===== */
+.victory-screen {
+  text-align: center;
+  padding: 3rem 2rem;
+  animation: victoryReveal 1s ease forwards;
+}
+@keyframes victoryReveal { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+.victory-seal {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: sealSpin 2s ease forwards;
+}
+@keyframes sealSpin { from { transform: rotate(-10deg) scale(0.5); opacity:0; } to { transform: rotate(0deg) scale(1); opacity:1; } }
+
+/* ===== TOAST ===== */
+#toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast {
+  background: linear-gradient(135deg, #1e1812, #141008);
+  border: 1px solid rgba(200,146,42,0.4);
+  border-left: 3px solid var(--or);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-sous);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--velin);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  max-width: 300px;
+  animation: toastIn 0.3s ease;
+}
+.toast.error  { border-left-color: var(--sang); }
+.toast.success { border-left-color: var(--vert); }
+@keyframes toastIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== UTILITAIRES ===== */
+.text-or    { color: var(--or); }
+.text-sang  { color: var(--sang); }
+.text-muted { color: rgba(242,232,213,0.45); }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; } .mt-2 { margin-top: 1rem; } .mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; } .mb-2 { margin-bottom: 1rem; }
+.flex { display: flex; } .flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-1 { gap: 0.5rem; } .gap-2 { gap: 1rem; }
+.hidden { display: none !important; }
+.w-full { width: 100%; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(200,146,42,0.2); border-top-color: var(--or); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== ENIGME HEADER ===== */
+.room-header {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(200,146,42,0.2);
+}
+.room-number {
+  font-family: var(--font-titre);
+  font-size: 2.5rem;
+  color: var(--or);
+  opacity: 0.3;
+  line-height: 1;
+  min-width: 3rem;
+}
+.room-title-block h2 { margin-bottom: 0.25rem; }
+.room-subtitle { color: rgba(242,232,213,0.5); font-style: italic; font-size: 0.95rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .game-layout { grid-template-columns: 1fr; }
+  .game-sidebar-left, .game-sidebar-right { display: none; }
+  .alchemy-bench { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 600px) {
+  .lobby-grid { grid-template-columns: 1fr; }
+  .cipher-display { font-size: 1.1rem; letter-spacing: 0.15em; }
+}
+
+/* ===== SCROLLING SÉPARÉ SIDEBAR ===== */
+.game-sidebar-left, .game-sidebar-right { overflow-y: auto; max-height: calc(100vh - 56px); position: sticky; top: 56px; }
+
+/* ===== ACCENT ENLUMINURE ===== */
+.illuminated-border {
+  border: 2px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--or) 0px, var(--or) 2px, transparent 2px, transparent 8px, var(--sang) 8px, var(--sang) 10px, transparent 10px, transparent 18px) 2;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap { height: 3px; background: rgba(200,146,42,0.1); margin: 0.5rem 0; }
+.progress-bar  { height: 3px; background: linear-gradient(to right, var(--sang), var(--or)); transition: width 0.5s ease; }
+
+/* ===== CODES INPUT (SALLE 2) ===== */
+.code-input-row { display: flex; gap: 0.5rem; align-items: center; }
+.code-char {
+  width: 3rem; height: 3.5rem;
+  text-align: center;
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(200,146,42,0.3);
+  color: var(--or);
+  border-radius: 1px;
+  caret-color: var(--or);
+}
+.code-char:focus { border-color: var(--or); box-shadow: 0 0 10px rgba(200,146,42,0.2); outline: none; }

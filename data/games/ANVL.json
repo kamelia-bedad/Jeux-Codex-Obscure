@@ -1,0 +1,132 @@
+{
+    "code": "ANVL",
+    "host_id": "u_69f60accb75008.16104743",
+    "host_name": "Dounia",
+    "guest_id": "u_69f6113d736e14.19173910",
+    "guest_name": "kameliab2",
+    "status": "finished",
+    "current_room": 4,
+    "rooms_solved": [
+        1,
+        2,
+        3,
+        4
+    ],
+    "created_at": 1777733917,
+    "updated_at": 1777734037,
+    "log": [
+        {
+            "player": "Les deux moines",
+            "action": "ont brisé le sceau — le manuscrit est révélé ! ✦✦✦",
+            "ts": 1777734037
+        },
+        {
+            "player": "Dounia",
+            "action": "a posé sa main sur le sceau…",
+            "ts": 1777734037
+        },
+        {
+            "player": "kameliab2",
+            "action": "a posé sa main sur le sceau…",
+            "ts": 1777734037
+        },
+        {
+            "player": "kameliab2",
+            "action": "a trouvé la formule du Laboratoire ! ✦",
+            "ts": 1777734030
+        },
+        {
+            "player": "kameliab2",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734027
+        },
+        {
+            "player": "kameliab2",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734026
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734025
+        },
+        {
+            "player": "kameliab2",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734024
+        },
+        {
+            "player": "kameliab2",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734023
+        },
+        {
+            "player": "kameliab2",
+            "action": "a raté la combinaison…",
+            "ts": 1777734020
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734018
+        },
+        {
+            "player": "kameliab2",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734016
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734015
+        },
+        {
+            "player": "kameliab2",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734013
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734013
+        },
+        {
+            "player": "Dounia",
+            "action": "a percé le code du Scriptorium ! ✦",
+            "ts": 1777734007
+        },
+        {
+            "player": "Dounia",
+            "action": "a résolu la Bibliothèque ! ✦",
+            "ts": 1777733992
+        },
+        {
+            "player": "kameliab2",
+            "action": "a rejoint la partie",
+            "ts": 1777733962
+        }
+    ],
+    "room1": {
+        "order": null,
+        "solved": true
+    },
+    "room2": {
+        "attempts": 1,
+        "solved": true
+    },
+    "room3": {
+        "selected": [
+            "mercure",
+            "sel",
+            "soufre"
+        ],
+        "solved": true
+    },
+    "room4": {
+        "host_ready": true,
+        "guest_ready": true,
+        "solved": true,
+        "guest_ts": 1777734037,
+        "host_ts": 1777734037
+    }
+}

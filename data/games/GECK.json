@@ -1,0 +1,192 @@
+{
+    "code": "GECK",
+    "host_id": "u_69f60accb75008.16104743",
+    "host_name": "Dounia",
+    "guest_id": "u_69f6126dde3139.73566120",
+    "guest_name": "kamelia23",
+    "status": "finished",
+    "current_room": 4,
+    "rooms_solved": [
+        1,
+        2,
+        3,
+        4
+    ],
+    "created_at": 1777734247,
+    "updated_at": 1777734371,
+    "log": [
+        {
+            "player": "Les deux moines",
+            "action": "ont brisé le sceau — le manuscrit est révélé ! ✦✦✦",
+            "ts": 1777734371
+        },
+        {
+            "player": "kamelia23",
+            "action": "a posé sa main sur le sceau…",
+            "ts": 1777734371
+        },
+        {
+            "player": "Dounia",
+            "action": "a posé sa main sur le sceau…",
+            "ts": 1777734370
+        },
+        {
+            "player": "Dounia",
+            "action": "a trouvé la formule du Laboratoire ! ✦",
+            "ts": 1777734362
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734360
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734359
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734358
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734355
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734355
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734354
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734353
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734352
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734350
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734350
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734350
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734348
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734348
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734346
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734345
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734344
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734343
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734343
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734342
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734341
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734340
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734338
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734338
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734337
+        },
+        {
+            "player": "kamelia23",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734336
+        },
+        {
+            "player": "Dounia",
+            "action": "manipule les ingrédients…",
+            "ts": 1777734336
+        }
+    ],
+    "room1": {
+        "order": null,
+        "solved": true
+    },
+    "room2": {
+        "attempts": 1,
+        "solved": true
+    },
+    "room3": {
+        "selected": [
+            "mercure",
+            "sel",
+            "soufre"
+        ],
+        "solved": true
+    },
+    "room4": {
+        "host_ready": true,
+        "guest_ready": true,
+        "solved": true,
+        "host_ts": 1777734370,
+        "guest_ts": 1777734371
+    }
+}

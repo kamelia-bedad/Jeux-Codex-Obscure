@@ -1,0 +1,30 @@
+{
+    "code": "WSPA",
+    "host_id": "u_69f6031895bd40.13432479",
+    "host_name": "kameliab",
+    "guest_id": null,
+    "guest_name": null,
+    "status": "waiting",
+    "current_room": 1,
+    "rooms_solved": [],
+    "created_at": 1777732674,
+    "updated_at": 1777732674,
+    "log": [],
+    "room1": {
+        "order": null,
+        "solved": false
+    },
+    "room2": {
+        "attempts": 0,
+        "solved": false
+    },
+    "room3": {
+        "selected": [],
+        "solved": false
+    },
+    "room4": {
+        "host_ready": false,
+        "guest_ready": false,
+        "solved": false
+    }
+}

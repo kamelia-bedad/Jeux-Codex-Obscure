@@ -1,0 +1,36 @@
+{
+    "code": "QHLA",
+    "host_id": "u_69f60accb75008.16104743",
+    "host_name": "Dounia",
+    "guest_id": "u_69f6031895bd40.13432479",
+    "guest_name": "kameliab",
+    "status": "playing",
+    "current_room": 1,
+    "rooms_solved": [],
+    "created_at": 1777732674,
+    "updated_at": 1777732685,
+    "log": [
+        {
+            "player": "kameliab",
+            "action": "a rejoint la partie",
+            "ts": 1777732685
+        }
+    ],
+    "room1": {
+        "order": null,
+        "solved": false
+    },
+    "room2": {
+        "attempts": 0,
+        "solved": false
+    },
+    "room3": {
+        "selected": [],
+        "solved": false
+    },
+    "room4": {
+        "host_ready": false,
+        "guest_ready": false,
+        "solved": false
+    }
+}

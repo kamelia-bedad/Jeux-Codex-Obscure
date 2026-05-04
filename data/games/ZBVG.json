@@ -1,0 +1,97 @@
+{
+    "code": "ZBVG",
+    "host_id": "u_69f60accb75008.16104743",
+    "host_name": "Dounia",
+    "guest_id": "u_69f6031895bd40.13432479",
+    "guest_name": "kameliab",
+    "status": "finished",
+    "current_room": 4,
+    "rooms_solved": [
+        1,
+        2,
+        3,
+        4
+    ],
+    "created_at": 1777732330,
+    "updated_at": 1777732654,
+    "log": [
+        {
+            "player": "Les deux moines",
+            "action": "ont brisé le sceau — le manuscrit est révélé ! ✦✦✦",
+            "ts": 1777732654
+        },
+        {
+            "player": "Dounia",
+            "action": "a posé sa main sur le sceau…",
+            "ts": 1777732654
+        },
+        {
+            "player": "kameliab",
+            "action": "a posé sa main sur le sceau…",
+            "ts": 1777732654
+        },
+        {
+            "player": "kameliab",
+            "action": "a trouvé la formule du Laboratoire ! ✦",
+            "ts": 1777732628
+        },
+        {
+            "player": "kameliab",
+            "action": "manipule les ingrédients…",
+            "ts": 1777732626
+        },
+        {
+            "player": "kameliab",
+            "action": "manipule les ingrédients…",
+            "ts": 1777732625
+        },
+        {
+            "player": "kameliab",
+            "action": "manipule les ingrédients…",
+            "ts": 1777732624
+        },
+        {
+            "player": "kameliab",
+            "action": "a percé le code du Scriptorium ! ✦",
+            "ts": 1777732567
+        },
+        {
+            "player": "kameliab",
+            "action": "a résolu la Bibliothèque ! ✦",
+            "ts": 1777732484
+        },
+        {
+            "player": "kameliab",
+            "action": "a tenté l'ordre des parchemins…",
+            "ts": 1777732381
+        },
+        {
+            "player": "kameliab",
+            "action": "a rejoint la partie",
+            "ts": 1777732347
+        }
+    ],
+    "room1": {
+        "order": null,
+        "solved": true
+    },
+    "room2": {
+        "attempts": 1,
+        "solved": true
+    },
+    "room3": {
+        "selected": [
+            "soufre",
+            "mercure",
+            "sel"
+        ],
+        "solved": true
+    },
+    "room4": {
+        "host_ready": true,
+        "guest_ready": true,
+        "solved": true,
+        "guest_ts": 1777732654,
+        "host_ts": 1777732654
+    }
+}

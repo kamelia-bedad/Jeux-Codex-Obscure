@@ -1,0 +1,30 @@
+{
+    "code": "TAXN",
+    "host_id": "u_69f5a0cb231c27.33415544",
+    "host_name": "kameliaaa",
+    "guest_id": null,
+    "guest_name": null,
+    "status": "waiting",
+    "current_room": 1,
+    "rooms_solved": [],
+    "created_at": 1777705173,
+    "updated_at": 1777705173,
+    "log": [],
+    "room1": {
+        "order": null,
+        "solved": false
+    },
+    "room2": {
+        "attempts": 0,
+        "solved": false
+    },
+    "room3": {
+        "selected": [],
+        "solved": false
+    },
+    "room4": {
+        "host_ready": false,
+        "guest_ready": false,
+        "solved": false
+    }
+}
