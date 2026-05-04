@@ -42,6 +42,8 @@ Deux joueurs incarnent des moines dans une abbaye du XIIe siècle. Un manuscrit 
 - **Temps réel** : AJAX polling
 
 ---
+**Lien GitHub**
+https://github.com/kamelia-bedad/Jeux-Codex-Obscure
 
 
 
